@@ -1,0 +1,59 @@
+\documentclass{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[active,tightpage]{preview}
+\usepackage{xstring}
+\usepackage{minted}
+
+\setlength{\PreviewBorder}{0pt}
+\pagestyle{empty}
+
+% Change this to the source file you want to render.
+\newcommand{\codefile}{input.c}
+\newcommand{\codelexer}{text}
+
+\newcommand{\detectcodelexer}[1]{%
+  \renewcommand{\codelexer}{text}%
+  \IfEndWith{#1}{.c}{\renewcommand{\codelexer}{c}}{}%
+  \IfEndWith{#1}{.h}{\renewcommand{\codelexer}{c}}{}%
+  \IfEndWith{#1}{.cc}{\renewcommand{\codelexer}{cpp}}{}%
+  \IfEndWith{#1}{.cpp}{\renewcommand{\codelexer}{cpp}}{}%
+  \IfEndWith{#1}{.cxx}{\renewcommand{\codelexer}{cpp}}{}%
+  \IfEndWith{#1}{.hpp}{\renewcommand{\codelexer}{cpp}}{}%
+  \IfEndWith{#1}{.java}{\renewcommand{\codelexer}{java}}{}%
+  \IfEndWith{#1}{.py}{\renewcommand{\codelexer}{python}}{}%
+  \IfEndWith{#1}{.js}{\renewcommand{\codelexer}{javascript}}{}%
+  \IfEndWith{#1}{.ts}{\renewcommand{\codelexer}{typescript}}{}%
+  \IfEndWith{#1}{.rs}{\renewcommand{\codelexer}{rust}}{}%
+  \IfEndWith{#1}{.go}{\renewcommand{\codelexer}{go}}{}%
+  \IfEndWith{#1}{.sh}{\renewcommand{\codelexer}{bash}}{}%
+  \IfEndWith{#1}{.bash}{\renewcommand{\codelexer}{bash}}{}%
+  \IfEndWith{#1}{.json}{\renewcommand{\codelexer}{json}}{}%
+  \IfEndWith{#1}{.yaml}{\renewcommand{\codelexer}{yaml}}{}%
+  \IfEndWith{#1}{.yml}{\renewcommand{\codelexer}{yaml}}{}%
+  \IfEndWith{#1}{.toml}{\renewcommand{\codelexer}{toml}}{}%
+  \IfEndWith{#1}{.xml}{\renewcommand{\codelexer}{xml}}{}%
+  \IfEndWith{#1}{.html}{\renewcommand{\codelexer}{html}}{}%
+  \IfEndWith{#1}{.css}{\renewcommand{\codelexer}{css}}{}%
+  \IfEndWith{#1}{.sql}{\renewcommand{\codelexer}{sql}}{}%
+  \IfEndWith{#1}{.tex}{\renewcommand{\codelexer}{tex}}{}%
+  \IfEndWith{#1}{.md}{\renewcommand{\codelexer}{markdown}}{}%
+}
+
+\detectcodelexer{\codefile}
+\usemintedstyle{friendly}
+
+\setminted{
+  breaklines=false,
+  fontsize=\fontsize{8}{9}\selectfont,
+  frame=none,
+  linenos=false,
+  tabsize=4
+}
+
+\begin{document}
+\begin{preview}
+\inputminted{\codelexer}{\codefile}
+\end{preview}
+\end{document}

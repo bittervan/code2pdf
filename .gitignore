@@ -1,0 +1,5 @@
+# Track only the build recipe for this repo.
+*
+!.gitignore
+!Makefile
+!input_beamer.tex
